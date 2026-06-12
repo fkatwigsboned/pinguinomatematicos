@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 6 - Penguin Math Bros</title>
+    <!-- Import Google Font "Poppins" as used in the user's dashboard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style3.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <div class="contenedor" id="contenedor-principal">
+        <!-- Main Game Screen -->
+        <div id="game-wrapper">
+            <!-- HUD (Heads Up Display) -->
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="hud-label">PINGÜINO</span>
+                    <span class="hud-val" id="score-val">000000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MONEDAS</span>
+                    <span class="hud-val" id="coins-val">🪙 x00</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MUNDO</span>
+                    <span class="hud-val">1-3</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">VIDAS</span>
+                    <div class="hud-val" id="lives-container">
+                        <span class="corazon">❤️</span>
+                        <span class="corazon">❤️</span>
+                        <span class="corazon">❤️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Container with Night Background -->
+            <div id="canvas-container">
+                <canvas id="gameCanvas" width="960" height="480"></canvas>
+
+                <!-- Screen Overlays inside the canvas container -->
+                
+                <!-- Start Menu Screen -->
+                <div id="menu-screen" class="overlay">
+                    <div class="overlay-card" style="border-top: 8px solid #2a52be; background: rgba(15, 23, 42, 0.95); color: #f8fafc;">
+                        <div class="game-logo">
+                            <span class="logo-emoji">🌌</span>
+                            <h1 class="logo-text" style="color: #f8fafc;">Penguin Math Bros - Nivel 3</h1>
+                        </div>
+                        <p class="game-instructions" style="border-left-color: #38bdf8; background: #1e293b; color: #cbd5e1;">
+                            ¡Es una noche estrellada! Usa las flechas del teclado <strong>◀ ▶</strong> o <strong>A / D</strong> para moverte.<br>
+                            Presiona <strong>Espacio</strong> o <strong>W / Flecha Arriba</strong> para saltar.<br>
+                            ¡Demuestra tu dominio resolviendo las ecuaciones matemáticas finales bajo el cielo nocturno!
+                        </p>
+                        <button class="btn-game primary" id="btn-start" style="background: #38bdf8; color: #0f172a; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);">Iniciar Juego</button>
+                    </div>
+                </div>
+
+                <!-- Math Battle Overlay -->
+                <div id="math-battle-screen" class="overlay hidden">
+                    <div class="overlay-card math-card" style="border-color: #38bdf8; box-shadow: 0 20px 50px rgba(56, 189, 248, 0.25); background: rgba(15, 23, 42, 0.98); color: #f8fafc;">
+                        <div class="battle-title-container">
+                            <span class="battle-emoji animate-bounce">⚡</span>
+                            <h2 class="battle-title" style="color: #38bdf8;">¡BATALLA MATEMÁTICA!</h2>
+                            <span class="battle-emoji animate-bounce">⚡</span>
+                        </div>
+                        <p class="battle-subtitle" style="color: #94a3b8;">¡Resuelve rápido para derrotar al monstruo!</p>
+                        
+                        <div class="math-equation-box" style="background: #0f172a; border-color: #334155; color: #f8fafc;">
+                            <span id="math-question">2 + ? = 5</span>
+                        </div>
+
+                        <div class="math-options-container">
+                            <button class="math-btn" id="option-0" data-idx="0" style="background: #1e293b; border-color: #334155; color: #f8fafc;">
+                                <span class="key-badge" style="background: #334155; color: #94a3b8;">1</span>
+                                <span class="math-val" id="opt-0-val">3</span>
+                            </button>
+                            <button class="math-btn" id="option-1" data-idx="1" style="background: #1e293b; border-color: #334155; color: #f8fafc;">
+                                <span class="key-badge" style="background: #334155; color: #94a3b8;">2</span>
+                                <span class="math-val" id="opt-1-val">4</span>
+                            </button>
+                            <button class="math-btn" id="option-2" data-idx="2" style="background: #1e293b; border-color: #334155; color: #f8fafc;">
+                                <span class="key-badge" style="background: #334155; color: #94a3b8;">3</span>
+                                <span class="math-val" id="opt-2-val">5</span>
+                            </button>
+                        </div>
+                        <div class="math-timer-bar-container" style="background: #334155;">
+                            <div id="math-timer-bar" style="background-color: #38bdf8;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div id="gameover-screen" class="overlay hidden">
+                    <div class="overlay-card danger-card">
+                        <h2 class="screen-title text-red">FIN DEL JUEGO</h2>
+                        <p class="screen-subtitle">Te has quedado sin vidas. ¡Sigue practicando!</p>
+                        
+                        <div class="stats-summary">
+                            <p>Puntuación Final: <strong id="go-score">0</strong></p>
+                            <p>Monedas: <strong id="go-coins">0</strong></p>
+                        </div>
+
+                        <div class="nav-buttons-container">
+                            <a href="basico4_6.html" class="btn-nav menu-btn" id="go-menu-btn">Volver al Menú</a>
+                            <button class="btn-nav reset-btn" id="go-retry-btn">Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Victory Overlay -->
+                <div id="victory-screen" class="overlay hidden">
+                    <div class="overlay-card success-card" style="background: rgba(15, 23, 42, 0.95); border-top-color: #10b981; color: #f8fafc;">
+                        <div class="victory-banner">🏆</div>
+                        <h2 class="screen-title text-green">¡JUEGO COMPLETADO!</h2>
+                        <p class="screen-subtitle" style="color: #94a3b8;">¡Has cruzado la meta final y dominado las matemáticas!</p>
+
+                        <div class="stats-summary" style="background: #0f172a; border-color: #334155;">
+                            <p style="color: #94a3b8;">Puntos Totales: <strong id="vic-score" style="color: #f8fafc;">0</strong></p>
+                            <p style="color: #94a3b8;">Monedas Totales: <strong id="vic-coins" style="color: #f8fafc;">0</strong></p>
+                            <p style="color: #94a3b8;">Vidas Finales: <strong id="vic-lives" style="color: #f8fafc;">3</strong></p>
+                        </div>
+
+                        <div class="nav-buttons-container">
+                            <a href="basico4_6.html" class="btn-nav menu-btn" id="vic-menu-btn">Volver al Menú</a>
+                            <button class="btn-nav reset-btn" id="vic-retry-btn">Reiniciar</button>
+                            <a href="basico4_6.html" class="btn-nav next-btn" id="vic-next-btn" style="background: #38bdf8; color: #0f172a; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);">Terminar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load the game engine -->
+    <script src="js/game3.js"></script>
+</body>
+</html>

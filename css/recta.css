@@ -1,0 +1,208 @@
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+
+    background:
+    linear-gradient(135deg,#dbeafe,#e9d5ff,#d1fae5);
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.contenedor{
+
+    width:1100px;
+    max-width:95%;
+
+    background:rgba(255,255,255,0.8);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+h1{
+
+    color:#6b7280;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+#btnVoz{
+
+    border:none;
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+#vidas{
+
+    font-size:40px;
+
+    margin:20px 0;
+}
+
+.numeros{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-bottom:40px;
+}
+
+.numero{
+
+    background:white;
+
+    border:3px solid #8b5cf6;
+
+    border-radius:15px;
+
+    padding:15px;
+
+    min-width:80px;
+
+    cursor:pointer;
+
+    font-size:24px;
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.numero:hover{
+
+    transform:scale(1.08);
+}
+
+.numero.seleccionado{
+
+    background:#ede9fe;
+}
+
+.recta{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(10,1fr);
+
+    gap:10px;
+
+    margin-bottom:30px;
+}
+
+.casilla{
+
+    min-height:90px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#e0f2fe;
+
+    border:3px solid #60a5fa;
+
+    border-radius:15px;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.extremo{
+
+    background:#bfdbfe;
+}
+
+.boton{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    margin:10px;
+}
+
+#mensaje{
+
+    margin-top:20px;
+
+    min-height:40px;
+
+    font-size:30px;
+    font-weight:bold;
+}
+
+.correcto{
+    color:#16a34a;
+}
+
+.incorrecto{
+    color:#dc2626;
+}
+
+.numero{
+
+    cursor:grab;
+}
+
+.numero:active{
+
+    cursor:grabbing;
+}
+
+.casilla{
+
+    transition:0.3s;
+}
+
+.casilla:hover{
+
+    background:#dbeafe;
+
+    transform:scale(1.05);
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recta Numérica</title>
+
+<link rel="stylesheet" href="css/recta.css">
+<link rel="icon" href="img/favicon.png">
+
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>
+        Ordena los números en la recta numérica
+
+        <button id="btnVoz">
+            🔊
+        </button>
+    </h1>
+
+    <div id="vidas">
+        ❤️ ❤️ ❤️
+    </div>
+
+    <div id="numerosDesordenados" class="numeros"></div>
+
+    <div id="recta" class="recta"></div>
+
+    <button class="boton" onclick="comprobarRespuesta()">
+        Comprobar
+    </button>
+
+    <button
+    id="btnReiniciar"
+    class="boton"
+    style="display:none;"
+    onclick="reiniciarJuego()">
+
+        Reiniciar
+
+    </button>
+
+    <div id="mensaje"></div>
+    <div id="zonaFinal" style="display:none;">
+
+    <button
+    class="boton"
+    onclick="window.location.href='snake.html'">
+
+        Pasar al siguiente nivel
+
+    </button>
+
+
+    <button
+    class="boton"
+    onclick="window.location.href='basico4_2.html'">
+
+        Volver al menú de juegos
+
+    </button>
+
+</div>
+</div>
+
+<script src="js/recta.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Snake Matemático</title>
+
+<link rel="stylesheet" href="css/snake.css">
+<link rel="icon" href="img/favicon.png">
+
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>
+        Snake Matemático
+        <button id="btnVoz">🔊</button>
+    </h1>
+
+    <h2 id="objetivo"></h2>
+
+    <div id="vidas">❤️❤️❤️</div>
+
+    <div class="info">
+        Puntos:
+        <span id="puntos">0</span>/5
+    </div>
+
+    <div class="velocidades">
+
+        <button onclick="cambiarVelocidad(350)">
+            Lenta
+        </button>
+
+        <button onclick="cambiarVelocidad(220)">
+            Normal
+        </button>
+
+        <button onclick="cambiarVelocidad(120)">
+            Rápida
+        </button>
+
+    </div>
+
+    <button
+        id="btnComenzar"
+        class="boton-final"
+        onclick="iniciarJuego()">
+        ▶ Comenzar Juego
+    </button>
+
+    <div id="tablero"></div>
+
+    <div id="mensaje"></div>
+
+    <div id="zonaFinal" style="display:none;">
+
+        <button
+        class="boton-final"
+        onclick="window.location.href='juego3.html'">
+
+            Pasar al siguiente nivel
+
+        </button>
+
+        <button
+        class="boton-final"
+        onclick="window.location.href='4tobasico.html'">
+
+            Volver al menú
+
+        </button>
+
+    </div>
+
+    <button
+    id="btnReiniciar"
+    class="boton-final"
+    style="display:none;"
+    onclick="location.reload()">
+
+        Reiniciar
+
+    </button>
+
+</div>
+
+<div id="overlay"></div>
+
+<div id="modalFinal">
+
+    <h2>
+        🏆 ¡Felicitaciones!
+    </h2>
+
+    <p>
+        Has acertado todos los puntos.
+    </p>
+
+    <button
+    class="boton-final"
+    onclick="location.reload()">
+
+        Repetir juego
+
+    </button>
+
+    <button
+    class="boton-final"
+    onclick="window.location.href='auto.html'">
+
+        Pasar al siguiente nivel
+
+    </button>
+
+    <button
+    class="boton-final"
+    onclick="window.location.href='basico4_3.html'">
+
+        Volver al menú de juegos
+
+    </button>
+
+</div>
+
+<script src="js/snake.js"></script>
+
+</body>
+</html>

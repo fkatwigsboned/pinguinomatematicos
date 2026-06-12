@@ -1,0 +1,511 @@
+/* Style for Juego 4 - Penguin Math Bros */
+
+/* 1. Base Styles Matching User Dashboard */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff, #d1fae5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.contenedor {
+    width: 1100px;
+    max-width: 95%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* 2. HUD (Heads-Up Display) */
+#hud {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+
+.hud-val {
+    font-size: 20px;
+    font-weight: 800;
+    color: #4b5563;
+}
+
+#lives-container {
+    display: flex;
+    gap: 4px;
+}
+
+.corazon {
+    display: inline-block;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    font-size: 18px;
+}
+
+.corazon.lost {
+    opacity: 0.2;
+    transform: scale(0.7) rotate(-20deg);
+}
+
+/* 3. Canvas Container & Game Screens */
+#canvas-container {
+    position: relative;
+    width: 960px;
+    height: 480px;
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+    background: #5c94fc; /* Mario Sky Blue */
+    border: 6px solid #ffffff;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 4. Overlay & Card Layouts */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 30px 40px;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scaleIn {
+    0% {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 5. Start Screen Specifics */
+.game-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-emoji {
+    font-size: 55px;
+    margin-bottom: 10px;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.logo-text {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+    color: #4b5563;
+    letter-spacing: -0.5px;
+}
+
+.game-instructions {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    background: #f3f4f6;
+    padding: 15px;
+    border-radius: 16px;
+    border-left: 4px solid #8b5cf6;
+}
+
+.btn-game {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-game.primary {
+    background: #8b5cf6;
+    color: white;
+}
+
+.btn-game.primary:hover {
+    background: #7c3aed;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(139, 92, 246, 0.45);
+}
+
+.btn-game:active {
+    transform: translateY(-1px);
+}
+
+/* 6. Math Battle Modal Styles */
+.math-card {
+    background: rgba(255, 255, 255, 0.98);
+    border: 4px solid #8b5cf6;
+    box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
+    max-width: 500px;
+}
+
+.battle-title-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.battle-title {
+    color: #8b5cf6;
+    font-weight: 800;
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.battle-subtitle {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 25px;
+}
+
+.math-equation-box {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 18px;
+    padding: 20px;
+    font-size: 38px;
+    font-weight: 800;
+    color: #1e293b;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.math-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.math-btn {
+    font-family: "Poppins", sans-serif;
+    position: relative;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+}
+
+.math-btn:hover {
+    border-color: #8b5cf6;
+    background: #fbfbfe;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(139, 92, 246, 0.1);
+}
+
+.math-btn:active {
+    transform: translateY(0);
+}
+
+.key-badge {
+    position: absolute;
+    left: 15px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.math-btn:hover .key-badge {
+    background: #8b5cf6;
+    color: white;
+}
+
+/* Correct/Incorrect animations on buttons */
+.math-btn.correct {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #065f46;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.math-btn.correct .key-badge {
+    background: #10b981;
+    color: white;
+}
+
+.math-btn.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+    animation: shake 0.3s ease-in-out;
+}
+
+.math-btn.wrong .key-badge {
+    background: #ef4444;
+    color: white;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+/* Math battle countdown timer bar */
+.math-timer-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#math-timer-bar {
+    width: 100%;
+    height: 100%;
+    background: #8b5cf6;
+    transition: width 0.1s linear;
+}
+
+/* 7. Game Over & Victory Overlay Styles */
+.danger-card {
+    border-top: 8px solid #ef4444;
+}
+
+.success-card {
+    border-top: 8px solid #10b981;
+}
+
+.victory-banner {
+    font-size: 60px;
+    margin-bottom: 15px;
+    animation: pulseVictory 1.8s infinite;
+}
+
+@keyframes pulseVictory {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.screen-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.text-red {
+    color: #ef4444;
+}
+
+.text-green {
+    color: #10b981;
+}
+
+.screen-subtitle {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 6px;
+    margin-bottom: 25px;
+}
+
+.stats-summary {
+    background: #f8fafc;
+    border-radius: 18px;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-around;
+    text-align: left;
+}
+
+.stats-summary p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-summary strong {
+    font-size: 20px;
+    color: #1e293b;
+    margin-top: 4px;
+}
+
+/* Navigation Buttons in Cards */
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-nav {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.menu-btn {
+    background: #6b7280;
+    color: white;
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.25);
+}
+
+.menu-btn:hover {
+    background: #4b5563;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(107, 114, 128, 0.35);
+}
+
+.reset-btn {
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.reset-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(59, 130, 246, 0.35);
+}
+
+.next-btn {
+    background: #8b5cf6;
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+}
+
+.next-btn:hover {
+    background: #7c3aed;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(139, 92, 246, 0.35);
+}
+
+/* Utilities */
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Screen Shake Effect for entire game wrapper */
+.screen-shake {
+    animation: screenShake 0.4s ease-in-out;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate(-4px, 2px); }
+    20%, 40%, 60%, 80% { transform: translate(4px, -2px); }
+}
+

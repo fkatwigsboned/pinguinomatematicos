@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Auto Matemático</title>
+
+<link rel="stylesheet" href="css/auto.css">
+<link rel="icon" href="img/favicon.png">
+
+</head>
+
+<body>
+
+
+<div id="pantallaInicio">
+
+    <div class="panel-inicio">
+
+        <h1>🚗 Auto Matemático</h1>
+
+        <p>
+            Debes conducir el auto por la respuesta correcta.
+        </p>
+
+        <p>
+            En cada ronda aparecerá una operación matemática.
+        </p>
+
+        <p>
+            Utiliza:
+        </p>
+
+        <div class="controles">
+
+            <div>⬅️ Mover a la izquierda</div>
+            <div>➡️ Mover a la derecha</div>
+            <div>⬆️ Aumentar velocidad</div>
+            <div>⬇️ Disminuir velocidad</div>
+
+        </div>
+
+        <p>
+            Tienes 3 vidas ❤️❤️❤️
+        </p>
+
+        <p>
+            Consigue 15 respuestas correctas para ganar.
+        </p>
+
+        <button id="btnComenzar">
+
+            ▶ Comenzar Juego
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="contenedor-juego">
+
+
+    <div class="barra-superior">
+
+        <div id="vidas">
+            ❤️❤️❤️
+        </div>
+
+        <div id="operacion">
+            2 + 2 = ?
+        </div>
+
+        <div id="puntos">
+            0 / 15
+        </div>
+
+    </div>
+
+
+    <div id="escenario">
+
+
+        <div class="lado lado-izquierdo"></div>
+
+
+        <div id="carretera">
+
+
+            <div
+            id="respuestaIzquierda"
+            class="respuesta">
+
+                4
+
+            </div>
+
+
+            <div
+            id="respuestaDerecha"
+            class="respuesta">
+
+                8
+
+            </div>
+
+        
+            <div id="auto">
+
+                🚗
+
+            </div>
+
+        </div>
+
+
+
+        <div class="lado lado-derecho"></div>
+
+    </div>
+
+</div>
+
+
+<div id="overlay"></div>
+
+<div id="modalVictoria">
+
+    <h2>
+        🏆 ¡Felicitaciones!
+    </h2>
+
+    <p>
+        Has completado el Auto Matemático.
+    </p>
+
+    <button
+    class="boton-modal"
+    onclick="location.reload()">
+
+        Repetir juego
+
+    </button>
+
+    <button
+    class="boton-modal"
+    onclick="window.location.href='mario.html'">
+
+        Pasar al siguiente nivel
+
+    </button>
+
+    <button
+    class="boton-modal"
+    onclick="window.location.href='basico4_4.html'">
+
+        Volver al menú
+
+    </button>
+
+</div>
+
+
+<div id="modalDerrota">
+
+    <h2>
+        😢 Te quedaste sin vidas
+    </h2>
+
+    <p>
+        Debes volver a intentarlo.
+    </p>
+
+    <button
+    class="boton-modal"
+    onclick="location.reload()">
+
+        Reiniciar juego
+
+    </button>
+
+</div>
+
+<script src="js/auto.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego 4 - Penguin Math Bros</title>
+    <!-- Import Google Font "Poppins" as used in the user's dashboard -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <div class="contenedor" id="contenedor-principal">
+        <!-- Main Game Screen -->
+        <div id="game-wrapper">
+            <!-- HUD (Heads Up Display) -->
+            <div id="hud">
+                <div class="hud-item">
+                    <span class="hud-label">PINGÜINO</span>
+                    <span class="hud-val" id="score-val">000000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MONEDAS</span>
+                    <span class="hud-val" id="coins-val">🪙 x00</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">MUNDO</span>
+                    <span class="hud-val">1-1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">VIDAS</span>
+                    <div class="hud-val" id="lives-container">
+                        <span class="corazon">❤️</span>
+                        <span class="corazon">❤️</span>
+                        <span class="corazon">❤️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div id="canvas-container">
+                <canvas id="gameCanvas" width="960" height="480"></canvas>
+
+                <!-- Screen Overlays inside the canvas container -->
+                
+                <!-- Start Menu Screen -->
+                <div id="menu-screen" class="overlay">
+                    <div class="overlay-card">
+                        <div class="game-logo">
+                            <span class="logo-emoji">🐧</span>
+                            <h1 class="logo-text">Penguin Math Bros</h1>
+                        </div>
+                        <p class="game-instructions">
+                            Usa las flechas del teclado <strong>◀ ▶</strong> o <strong>A / D</strong> para moverte.<br>
+                            Presiona <strong>Espacio</strong> o <strong>W / Flecha Arriba</strong> para saltar.<br>
+                            ¡Cuando toques a un monstruo, resuelve la ecuación matemática para derrotarlo!
+                        </p>
+                        <button class="btn-game primary" id="btn-start">Iniciar Juego</button>
+                    </div>
+                </div>
+
+                <!-- Math Battle Overlay -->
+                <div id="math-battle-screen" class="overlay hidden">
+                    <div class="overlay-card math-card">
+                        <div class="battle-title-container">
+                            <span class="battle-emoji animate-bounce">⚡</span>
+                            <h2 class="battle-title">¡BATALLA MATEMÁTICA!</h2>
+                            <span class="battle-emoji animate-bounce">⚡</span>
+                        </div>
+                        <p class="battle-subtitle">¡Resuelve rápido para derrotar al monstruo!</p>
+                        
+                        <div class="math-equation-box">
+                            <span id="math-question">2 + ? = 5</span>
+                        </div>
+
+                        <div class="math-options-container">
+                            <button class="math-btn" id="option-0" data-idx="0">
+                                <span class="key-badge">1</span>
+                                <span class="math-val" id="opt-0-val">3</span>
+                            </button>
+                            <button class="math-btn" id="option-1" data-idx="1">
+                                <span class="key-badge">2</span>
+                                <span class="math-val" id="opt-1-val">4</span>
+                            </button>
+                            <button class="math-btn" id="option-2" data-idx="2">
+                                <span class="key-badge">3</span>
+                                <span class="math-val" id="opt-2-val">5</span>
+                            </button>
+                        </div>
+                        <div class="math-timer-bar-container">
+                            <div id="math-timer-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over Overlay -->
+                <div id="gameover-screen" class="overlay hidden">
+                    <div class="overlay-card danger-card">
+                        <h2 class="screen-title text-red">FIN DEL JUEGO</h2>
+                        <p class="screen-subtitle">Te has quedado sin vidas. ¡Sigue practicando!</p>
+                        
+                        <div class="stats-summary">
+                            <p>Puntuación Final: <strong id="go-score">0</strong></p>
+                            <p>Monedas: <strong id="go-coins">0</strong></p>
+                        </div>
+
+                        <div class="nav-buttons-container">
+                            <a href="basico4_5.html" class="btn-nav menu-btn" id="go-menu-btn">Volver al Menú</a>
+                            <button class="btn-nav reset-btn" id="go-retry-btn">Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Victory Overlay -->
+                <div id="victory-screen" class="overlay hidden">
+                    <div class="overlay-card success-card">
+                        <div class="victory-banner">🏆</div>
+                        <h2 class="screen-title text-green">¡NIVEL COMPLETADO!</h2>
+                        <p class="screen-subtitle">¡Has cruzado la meta y dominado las matemáticas!</p>
+
+                        <div class="stats-summary">
+                            <p>Puntos de Nivel: <strong id="vic-score">0</strong></p>
+                            <p>Monedas Recogidas: <strong id="vic-coins">0</strong></p>
+                            <p>Vidas Restantes: <strong id="vic-lives">3</strong></p>
+                        </div>
+
+                        <div class="nav-buttons-container">
+                            <a href="basico4_5.html" class="btn-nav menu-btn" id="vic-menu-btn">Volver al Menú</a>
+                            <button class="btn-nav reset-btn" id="vic-retry-btn">Reiniciar</button>
+                            <a href="mario2.html" class="btn-nav next-btn" id="vic-next-btn">Siguiente Juego</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Load the game engine -->
+    <script src="js/game.js"></script>
+</body>
+</html>

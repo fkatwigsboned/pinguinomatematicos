@@ -1,0 +1,308 @@
+body{
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #e9d5ff, #d1fae5);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:100vh;
+    padding:20px;
+}
+
+.contenedor{
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+
+    padding:30px;
+    border-radius:20px;
+
+    text-align:center;
+
+    width:900px;
+    max-width:95%;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1{
+    color:#6b7280;
+    margin-bottom:30px;
+}
+
+.numeros{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.numero{
+    width:85px;
+    height:85px;
+
+    object-fit:contain;
+
+    padding:12px;
+
+    background:white;
+
+    border-radius:50%;
+
+    border:4px solid transparent;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.numero:hover{
+    transform:scale(1.08);
+}
+
+.numero.seleccionado{
+    border:4px solid #8b5cf6;
+    background:#ede9fe;
+
+    box-shadow:
+    0 0 15px #a78bfa,
+    0 0 30px rgba(139,92,246,0.4);
+
+    transform:scale(1.08);
+}
+
+.boton{
+    margin-top:35px;
+
+    width:260px;
+
+    padding:18px;
+
+    border:none;
+    border-radius:15px;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.boton:hover{
+    background:#7c3aed;
+    transform:scale(1.05);
+}
+
+.pinguinos{
+    margin-top:35px;
+
+    min-height:140px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    padding:20px;
+
+    background:rgba(96,165,250,0.15);
+
+    border:3px solid #60a5fa;
+
+    border-radius:20px;
+
+    box-shadow:0 0 20px rgba(96,165,250,0.4);
+}
+
+.pinguino{
+    width:65px;
+
+    animation:
+    aparecerPinguino 0.4s ease,
+    flotar 2s ease-in-out infinite;
+
+    filter:
+    drop-shadow(0 0 10px #60a5fa)
+    drop-shadow(0 0 20px #93c5fd);
+}
+
+@keyframes flotar{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.btn-volver{
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#60a5fa;
+
+    color:white;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-volver:hover{
+    background:#3b82f6;
+
+    transform:scale(1.05);
+}
+
+/* MENSAJE FINAL */
+
+.mensaje-final{
+    display:none;
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    width:80%;
+    max-width:700px;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background: linear-gradient(135deg, #8b5cf6, #60a5fa);
+
+    color:white;
+
+    text-align:center;
+
+    font-size:35px;
+    font-weight:bold;
+
+    z-index:9999;
+
+    box-shadow:
+    0 0 25px rgba(139,92,246,0.5),
+    0 0 40px rgba(96,165,250,0.4);
+
+    animation: aparecerModal 0.7s ease;
+}
+
+/* OVERLAY */
+
+#overlay{
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.45);
+
+    backdrop-filter:blur(4px);
+
+    z-index:9998;
+}
+
+/* CONFETTI */
+
+#confetti{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    pointer-events:none;
+}
+
+/* BOTÓN DEL JUEGO */
+
+.btn-juego{
+    margin-top:25px;
+
+    padding:15px 35px;
+
+    border:none;
+    border-radius:15px;
+
+    background:white;
+
+    color:#8b5cf6;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-juego:hover{
+    transform:scale(1.08);
+
+    background:#f5f3ff;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecerModal{
+    from{
+        opacity:0;
+        transform:translate(-50%, -50%) scale(0.7);
+    }
+
+    to{
+        opacity:1;
+        transform:translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes aparecerPinguino{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
